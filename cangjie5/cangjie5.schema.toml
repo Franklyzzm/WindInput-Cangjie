@@ -1,0 +1,84 @@
+[schema]
+id = "cangjie5"
+name = "倉頡五代"
+icon_label = "倉"
+version = "1.0"
+author = "朱邦復先生"
+description = "第五代倉頡輸入法，基於 Rime 官方 1.0 詞庫"
+
+[engine]
+type = "codetable"
+
+[engine.codetable]
+max_code_length = 5
+base_sort = "weight"
+input_chars = "a-z"
+
+single_char = false
+top_code_commit = false
+auto_commit_at_full = false
+show_code_hint = true
+
+# 词组编码规则
+[encoder]
+max_word_length = 7
+
+[[encoder.rules]]
+length_equal = 2
+formula = "AaAzBaBbBz"
+
+[[encoder.rules]]
+length_equal = 3
+formula = "AaAzBaBzCz"
+
+[[encoder.rules]]
+length_in_range = [4, 7]
+formula = "AaBzCaYzZz"
+
+
+# 主词库
+[[dictionaries]]
+id = "cangjie5_main"
+label = "倉頡五代主詞庫"
+path = "cangjie5.dict.yaml"
+type = "rime_codetable"
+default = true
+
+# 基础字库
+[[dictionaries]]
+id = "cangjie5_base"
+label = "倉頡五代基本字庫"
+path = "cangjie5.base.dict.yaml"
+type = "rime_codetable"
+base_order = 1
+default_enabled = true
+
+# 扩展字库
+[[dictionaries]]
+id = "cangjie5_extended"
+label = "倉頡五代擴展字庫"
+path = "cangjie5.extended.dict.yaml"
+type = "rime_codetable"
+base_order = 2
+default_enabled = true
+
+# 仓颉五代补充词组库
+[[dictionaries]]
+id = "cangjie5_phrases"
+label = "倉頡五代補充詞組"
+path = "cangjie5.phrases.dict.yaml"
+type = "rime_codetable"
+default_enabled = true
+base_order = 3
+
+# =================
+# 倉頡五代字库
+# =================
+[[dictionaries]]
+id = "cangjie5_stem"
+label = "倉頡五代stem"
+path = "cangjie5.stem.dict.yaml"
+type = "rime_codetable"
+default_enabled = false
+base_order = 4
+
